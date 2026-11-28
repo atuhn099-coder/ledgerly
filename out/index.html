@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ledgerly — the household budget that keeps itself</title>
+<meta name="description" content="A calm, private household budget: plan envelopes, track income and spending month by month, export your data. Everything stays in your browser.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%236c8cff'/><text x='50' y='70' text-anchor='middle' font-size='62' font-weight='700' font-family='sans-serif' fill='white'>L</text></svg>">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="logo">L</div>
+    <div>
+      <h1>Ledgerly</h1>
+      <div class="sub">Household budget · everything stays on this device</div>
+    </div>
+    <div class="spacer"></div>
+    <button id="prev" title="Previous month" aria-label="Previous month">←</button>
+    <strong id="month-label" style="min-width:140px;text-align:center"></strong>
+    <button id="next" title="Next month" aria-label="Next month">→</button>
+    <button id="export">⬇ Export JSON</button>
+    <button id="reset" class="ghost">Reset sample</button>
+  </header>
+
+  <section class="grid cols-4">
+    <div class="card kpi"><h2>Income</h2><div class="v pos" id="kpi-income">—</div><div class="d">this month</div></div>
+    <div class="card kpi"><h2>Expenses</h2><div class="v" id="kpi-expenses">—</div><div class="d" id="kpi-expdelta"></div></div>
+    <div class="card kpi"><h2>Net</h2><div class="v" id="kpi-net">—</div><div class="d">income − expenses</div></div>
+    <div class="card kpi"><h2>Planned</h2><div class="v" id="kpi-plan">—</div><div class="bar"><i id="budget-used"></i></div></div>
+  </section>
+
+  <p></p>
+  <section class="grid cols-2">
+    <div class="card">
+      <h2>Spending by category</h2>
+      <div class="donut-wrap">
+        <div id="donut"></div>
+        <div class="legend" id="legend"></div>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Envelopes vs plan</h2>
+      <div id="envelopes"></div>
+    </div>
+  </section>
+
+  <p></p>
+  <section class="card">
+    <h2>Transactions</h2>
+    <form class="tx" id="f-form">
+      <input id="f-label" placeholder="What was it? e.g. groceries" required>
+      <input id="f-amt" type="number" min="0.01" step="0.01" placeholder="Amount" required>
+      <input id="f-day" type="number" min="1" max="31" placeholder="Day" title="Day of month">
+      <select id="f-cat" title="Category"></select>
+      <label><input type="checkbox" id="f-income"> income</label>
+      <span style="display:flex;gap:8px">
+        <button id="add-btn" class="primary" type="submit">Add</button>
+        <button id="clear-form" type="button" class="ghost" title="Clear form">✕</button>
+      </span>
+    </form>
+    <table>
+      <thead><tr><th class="num">Day</th><th>Category</th><th>Description</th><th class="num">Amount</th><th></th></tr></thead>
+      <tbody id="tx-body"></tbody>
+    </table>
+  </section>
+
+  <footer>
+    Data is stored only in this browser's localStorage — no accounts, no servers, no tracking.
+    Built for the make.fun bounty “Make the best household budget site”.
+  </footer>
+</div>
+
+<div class="toast" id="toast"></div>
+<script src="js/app.js"></script>
+</body>
+</html>
